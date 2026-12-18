@@ -1,0 +1,7 @@
+# Tout vient de ce site : scripts, styles, polices et images.
+# 'unsafe-inline' ne concerne que les styles (quelques pages en écrivent dans leurs balises) ; les scripts restent limités aux fichiers du site.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()

@@ -124,13 +124,26 @@ L'ordre des scripts dans `novela.html` est important : charger les données, les
 
 Le site est statique : pour le prévisualiser localement, lancer un serveur HTTP dans le dossier du projet (par exemple `python -m http.server 8000`), puis ouvrir `http://localhost:8000/novela.html`.
 
+Version 1.0.0.
+
 Avant publication :
 
-1. Vérifier la syntaxe des scripts et le chargement des extensions dans l'ordre.
-2. Vérifier le compteur à **225**, les transitions de scènes et la conclusion.
-3. Tester les deux modes de combat, le passage sous 50 % de PV et les raccourcis.
-4. Tester la carte depuis une sauvegarde existante et une nouvelle partie, y compris les limites de déblocage.
-5. Contrôler les illustrations manquantes, l'affichage mobile et l'état de déploiement Cloudflare.
+```sh
+npm test                 # données de la campagne, pages, polices, politique de sécurité
+npm run test:browser     # toutes les pages, puis la campagne jouée deux fois en entier (demande Playwright)
+```
+
+`npm test` n'installe rien. Il vérifie que les scripts sont valides et se chargent dans l'ordre de la page, que le compteur atteint **225** épisodes, que chaque transition mène à une scène existante sans jamais revenir en arrière, que toute scène est atteignable, que la campagne se conclut, et que chaque effet d'un choix porte sur une valeur que le moteur conserve.
+
+`npm run test:browser` ouvre chaque page avec la politique de sécurité de `_headers`, contrôle les illustrations manquantes, puis joue la campagne du début à la conclusion dans les deux modes, combats compris, avec un rechargement en cours de route pour vérifier la sauvegarde.
+
+Restent à vérifier à la main :
+
+1. Les raccourcis clavier et le passage sous 50 % de PV en combat.
+2. La carte depuis une sauvegarde existante et une nouvelle partie, y compris les limites de déblocage.
+3. L'affichage mobile et l'état de déploiement Cloudflare.
+
+Les polices (Barlow Condensed, DM Sans) sont servies par le site depuis `fonts/`, sous licence SIL Open Font License 1.1 ; plus rien n'est chargé depuis un autre site.
 
 Le déploiement Cloudflare Pages est configuré depuis le dépôt GitHub `Motherlode94/DIVINE-SHADOW`, branche `main`. Un commit déclenche une nouvelle publication ; **un déploiement lancé ne signifie pas encore qu'il a réussi**.
 
@@ -140,7 +153,8 @@ Le déploiement Cloudflare Pages est configuré depuis le dépôt GitHub `Mother
 - Carte continentale schématique, sans déplacements libres 3D ni intérieurs navigables.
 - Certaines scènes réutilisent des ambiances visuelles ; tous les PNJ et régions n'ont pas leurs propres illustrations.
 - Les combats utilisent des illustrations et animations d'interface, pas un système de rigging corporel complet.
-- Vérifications visuelles en navigateur et tests de sauvegardes à renforcer.
+- Le robot des essais ne choisit que le premier ou le dernier choix : les branches intermédiaires, la carte et les rencontres facultatives ne sont pas jouées automatiquement.
+- `novela.js`, `novela-data.js`, `novela.css`, `novela-adventure.js`, `novela-adventure-data.js` et `portrait-crop.js` ne sont chargés par aucune page.
 
 ---
 **DIVINE SHADOW** — Projet narratif original. Les développements exploratoires n'établissent pas à eux seuls le canon de l'auteur.
