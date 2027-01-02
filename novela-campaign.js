@@ -968,7 +968,11 @@ function renderWorld(){
  const current=C.world.cities.find(c=>c.id===w.city)||C.world.cities[0];
  const blocked=Boolean(S.battle||S.finished),all=C.world.cities;
  const map=$("continent-map"),regions=$("continent-regions"),sites=$("continent-sites");
- map.replaceChildren();regions.replaceChildren();sites.replaceChildren();
+ // Les marqueurs dépendent des alliances, de la position et des accès.
+ const mapKey=JSON.stringify([ep,w.city,blocked,all.map(c=>S.cityStates[c.id]?.alignment)]);
+ if(map.dataset.renderKey!==mapKey||!map.childElementCount){
+ map.dataset.renderKey=mapKey;
+ map.replaceChildren();regions.replaceChildren();
  for(const city of all){
   const unlocked=ep>=city.unlock,here=city.id===w.city,enemy=S.cityStates[city.id]?.alignment==="enemy";
   const pin=document.createElement("button");pin.type="button";pin.className="continent-pin";
@@ -983,6 +987,8 @@ function renderWorld(){
   if(here)item.classList.add("continent-selected");
   regions.append(item);
  }
+ }
+ sites.replaceChildren();
  $("continent-status").textContent="POSITION : "+current.name+" · ÉPISODE "+ep+" · "+(blocked?"VOYAGE INDISPONIBLE":"Voyages accessibles selon l'avancement");
  $("continent-local-title").textContent=current.name+" — LIEUX ET HABITANTS";
  $("continent-local-text").textContent=current.description+" Les visites n'altèrent pas la progression narrative.";
@@ -1002,8 +1008,12 @@ function renderWorld(){
 
 function renderCharacterArcs(){
  const container=$("character-arcs-list");if(!container)return;
- container.replaceChildren();
  const ep=C.scenes[S.index]?.episode||1;
+ // Les fiches ne changent que lors du passage à un autre épisode ou statut.
+ const key=ep+":"+S.maileizStatus;
+ if(container.dataset.arcKey===key&&container.childElementCount)return;
+ container.dataset.arcKey=key;
+ container.replaceChildren();
  for(const arc of C.storyArcs||[]){
   if(ep<arc.intro)continue;
   const phase=arc.stages.filter(n=>n<=ep).length;
